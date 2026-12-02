@@ -63,6 +63,7 @@
 @layer base {
   html {
     background-color: var(--bg);
+    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
 
