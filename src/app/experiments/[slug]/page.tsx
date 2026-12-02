@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CaesarDemo } from "@/components/demos/CaesarDemo";
+import { RailFenceDemo } from "@/components/demos/RailFenceDemo";
 import { ReportHeader } from "@/components/ReportHeader";
 import { ReportSection } from "@/components/ReportSection";
 import { ReportSidebar } from "@/components/ReportSidebar";
@@ -78,7 +80,15 @@ const buildSections = (experiment: Experiment) => [
     id: "input-output",
     number: "07",
     title: "Sample Input and Output",
-    body: null,
+    body: (
+      <div className="flex flex-col gap-4">
+        <p>
+          Everything runs in your browser. Type a message, press Encrypt or Decrypt, and the
+          result shows what the cipher did to each character.
+        </p>
+        {experiment.demo === "caesar" ? <CaesarDemo /> : <RailFenceDemo />}
+      </div>
+    ),
   },
   {
     id: "conclusion",
