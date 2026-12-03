@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Information Security Lab
 
-## Getting Started
+Coursework site for Information Security (CS 30) at Kathmandu University, by Ishan Kc. It holds
+the lab reports for the course, and every report comes with a tool that runs the cipher in the
+browser.
 
-First, run the development server:
+## Labs
+
+| Lab | Experiment | What it does |
+| --- | --- | --- |
+| 01 | ASCII Caesar Cipher | Shifts each character along the ASCII table with an integer key. Whitespace is removed first. |
+| 02 | Rail Fence Cipher | Splits the message across two rails in a zigzag and reads the rails in order. Spaces are kept. |
+
+Each report follows the same eight sections: Aim, Introduction, Objectives, Required Tools, Theory,
+Algorithm, Sample Input and Output, and Conclusion. The sample section contains the live tool.
+
+## Running it
+
+You need Node.js 20.9 or newer and npm.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To check the project before submitting:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run test
+npm run build
+```
 
-## Learn More
+`npm run test` runs the Vitest suite for the cipher functions in `src/lib/ciphers/`.
 
-To learn more about Next.js, take a look at the following resources:
+## Project layout
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+src/
+  app/                  pages, layout and global styles
+  components/           nav, cards, report layout and demos
+  data/                 site details and all report content
+  lib/ciphers/          cipher functions and their tests
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+All report text lives in `src/data/experiments.ts`. The student name, course, section and
+university are set in `src/data/site.ts`, so they only need changing in one place.
 
-## Deploy on Vercel
+## Adding a lab
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Add one object to the `experiments` array in `src/data/experiments.ts`. Give it the next
+`labNumber`, a unique `slug`, and set `demo` to `caesar` or `railFence` to reuse a tool that already
+exists. The home page, the experiment count, the report route and the contents rail all read from
+that array.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+If the lab needs a new tool, add a component under `src/components/demos/`, add its name to the
+`demo` type in `src/data/experiments.ts`, and select it in the `experiment.demo` branch in
+`src/app/experiments/[slug]/page.tsx`. New cipher logic belongs in `src/lib/ciphers/` with tests in
+`ciphers.test.ts`.
+
+## Built with
+
+Next.js 16 with the App Router, TypeScript, Tailwind CSS 4 and Vitest. The ciphers are plain
+functions and everything runs in the browser; there is no backend or database.
