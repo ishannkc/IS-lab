@@ -14,7 +14,11 @@ export function SiteNav() {
         aria-label="Main"
         className="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6"
       >
-        <Link href="/" className="flex items-center gap-2.5">
+        <Link
+          href="/"
+          aria-label="Information Security Lab home"
+          className="-mx-2 flex h-11 items-center gap-2.5 px-2"
+        >
           <span
             aria-hidden="true"
             className="grid size-7 place-items-center rounded-full bg-accent text-[11px] font-bold text-on-accent"

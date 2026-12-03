@@ -121,11 +121,11 @@ export default async function ExperimentPage({ params }: ExperimentPageProps) {
         <div className="mx-auto flex h-12 max-w-[1080px] items-center justify-between gap-4 px-4 sm:px-6">
           <Link
             href="/"
-            className="text-[14px] text-text-secondary transition-colors hover:text-text"
+            className="inline-flex h-11 items-center gap-1.5 text-[14px] text-text-secondary transition-colors hover:text-text"
           >
             <span aria-hidden="true">←</span> Back to Home
           </Link>
-          <p className="text-[13px] text-text-secondary">
+          <p className="hidden text-[13px] text-text-secondary sm:block">
             {site.course} · {site.university}
           </p>
         </div>

@@ -40,7 +40,7 @@ export function ReportSidebar({ sections }: ReportSidebarProps) {
             <li key={section.id} className="shrink-0">
               <a
                 href={`#${section.id}`}
-                aria-current={active === section.id ? "true" : undefined}
+                aria-current={active === section.id ? "location" : undefined}
                 className={`flex h-11 items-center rounded-full border px-4 text-[13px] ${
                   active === section.id
                     ? "border-transparent bg-surface text-text"
@@ -63,7 +63,7 @@ export function ReportSidebar({ sections }: ReportSidebarProps) {
             <li key={section.id}>
               <a
                 href={`#${section.id}`}
-                aria-current={active === section.id ? "true" : undefined}
+                aria-current={active === section.id ? "location" : undefined}
                 className={`flex min-h-11 items-center rounded-input px-3 py-1.5 text-[14px] leading-snug transition-colors ${
                   active === section.id
                     ? "bg-surface text-text shadow-card"

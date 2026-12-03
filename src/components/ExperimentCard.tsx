@@ -9,7 +9,8 @@ export function ExperimentCard({ experiment }: ExperimentCardProps) {
   return (
     <Link
       href={`/experiments/${experiment.slug}`}
-      className="group flex h-full flex-col gap-3 rounded-card border border-hairline bg-surface p-6 shadow-card transition duration-200 hover:-translate-y-0.5 hover:shadow-lift sm:p-8"
+      aria-label={`Lab ${experiment.labNumber}: ${experiment.title}`}
+      className="flex h-full flex-col gap-3 rounded-card border border-hairline bg-surface p-6 shadow-card transition duration-200 hover:-translate-y-0.5 hover:shadow-lift sm:p-8"
     >
       <span className="text-[12px] font-medium uppercase tracking-[0.08em] text-accent-text">
         Lab {experiment.labNumber}

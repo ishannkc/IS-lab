@@ -7,10 +7,9 @@ const SHOWN = "translate-y-0 transition-[opacity,transform] duration-[250ms] eas
 
 type RevealProps = {
   children: ReactNode;
-  className?: string;
 };
 
-export function Reveal({ children, className }: RevealProps) {
+export function Reveal({ children }: RevealProps) {
   const elementRef = useRef<HTMLDivElement>(null);
   const [hidden, setHidden] = useState(false);
 
@@ -35,7 +34,7 @@ export function Reveal({ children, className }: RevealProps) {
   }, []);
 
   return (
-    <div ref={elementRef} className={`${hidden ? HIDDEN : SHOWN} ${className ?? ""}`}>
+    <div ref={elementRef} className={hidden ? HIDDEN : SHOWN}>
       {children}
     </div>
   );

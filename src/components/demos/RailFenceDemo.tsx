@@ -115,7 +115,12 @@ export function RailFenceDemo() {
                   ? "Each character dealt onto its rail, in order."
                   : "The two halves interleaved back into the message."}
               </p>
-              <div className="mt-2 overflow-x-auto rounded-input border border-hairline bg-surface-muted p-3">
+              <div
+                role="group"
+                aria-label="Rail arrangement"
+                tabIndex={0}
+                className="mt-2 overflow-x-auto rounded-input border border-hairline bg-surface-muted p-3"
+              >
                 <div
                   aria-hidden="true"
                   className="grid gap-y-1.5"

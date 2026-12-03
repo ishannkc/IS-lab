@@ -160,7 +160,12 @@ export function CaesarDemo() {
               </p>
             ) : null}
 
-            <div className="max-h-80 overflow-auto rounded-input border border-hairline">
+            <div
+              role="region"
+              aria-label="Step by step character codes"
+              tabIndex={0}
+              className="max-h-80 overflow-auto rounded-input border border-hairline"
+            >
               <table className="w-full min-w-[320px] border-collapse text-left text-[14px]">
                 <caption className="sr-only">
                   Character, ASCII code, shifted code and result for each step
