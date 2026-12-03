@@ -42,7 +42,7 @@ export default function Home() {
             </p>
             <p>
               Every report follows the same eight sections, from the aim through the algorithm to a
-              sample run you can try yourself. Two labs are here so far.
+              sample run you can try yourself. {experiments.length} labs are here so far.
             </p>
           </div>
         </div>

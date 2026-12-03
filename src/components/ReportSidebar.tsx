@@ -22,6 +22,10 @@ export function ReportSidebar({ sections }: ReportSidebarProps) {
         const element = document.getElementById(section.id);
         if (element && element.getBoundingClientRect().top <= 96) current = section.id;
       }
+      // The last section can never reach the top, so the bottom of the page selects it.
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        current = sections[sections.length - 1].id;
+      }
       setActive(current);
     };
     update();
