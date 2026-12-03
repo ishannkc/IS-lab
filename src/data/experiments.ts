@@ -21,7 +21,7 @@ export const experiments: Experiment[] = [
     summary: "Shifting character codes with an integer key to encrypt and decrypt text.",
     aim: "Implement ASCII Caesar Cipher encryption and decryption, where one integer key shifts every character along the ASCII table.",
     introduction:
-      "The ASCII Caesar Cipher is a substitution cipher that works on numbers instead of letters. Each character of the plaintext is converted to its ASCII value, the key is added to that number, and the sum is turned back into a character. Because the cipher moves through the whole ASCII table, it produces ciphertext from digits, punctuation and symbols as well as letters.",
+      "The ASCII Caesar Cipher is a substitution cipher that works on numbers instead of letters. Each character of the plaintext is converted to its ASCII value, the key is added to that number, and the sum is turned back into a character. Because the cipher moves through the whole ASCII table, it shifts digits and punctuation along with letters.",
     objectives: [
       "Understand how characters are stored as ASCII values.",
       "Learn how one key transforms each character.",
@@ -30,7 +30,7 @@ export const experiments: Experiment[] = [
     ],
     tools: ["Python 3", "Visual Studio Code", "Web browser"],
     theory:
-      "Every character a computer handles has an ASCII value. A is 65, a is 97, the space is 32, and the standard range stops at 127. The cipher adds the key to the code of a character, takes the remainder after dividing by 128, and converts the result back to a character. With a key of 3, A becomes D and a becomes d. Decryption subtracts the same key and applies the same wrap-around, so a round trip with one key returns the original text. Whitespace is removed before processing, which turns the message into one continuous run of characters and keeps the output clean.",
+      "Every character in the standard ASCII set maps to a number. A is 65, a is 97, the space is 32, and the range stops at 127. The cipher adds the key to the code of a character, takes the remainder after dividing by 128, and converts the result back to a character. With a key of 3, A becomes D and a becomes d. Decryption subtracts the same key and applies the same wrap-around, so a round trip with one key returns the original text. Whitespace is removed before processing, which turns the message into one continuous run of characters and keeps the output clean.",
     algorithm: [
       "Start.",
       "Read the plaintext.",
@@ -46,13 +46,13 @@ export const experiments: Experiment[] = [
     ],
     demo: "caesar",
     conclusion:
-      "This experiment shows how far a single integer can move a message. The code is short, and the character to code table makes the transformation easy to follow, which is the useful part. It is also easy to break. Only 128 keys exist, one of them leaves the text unchanged, and a computer can try the rest in a moment, so the ciphertext alone is enough to recover the message. Working in the ASCII range adds a practical wrinkle: some shifted codes fall in the control range from 0 to 31 or land on 127, and those characters do not display or survive a copy. The tool prints the numeric codes so decryption never depends on invisible characters.",
+      "A single key transforms the whole message, and the character to code table makes each step easy to follow. The code is short and easy to break. Only 128 keys exist, one of them leaves the text unchanged, and a computer can try the rest in a moment, so the ciphertext alone is enough to recover the message. Working in the ASCII range adds a practical wrinkle: some shifted codes fall in the control range from 0 to 31 or land on 127, and those characters do not display or survive a copy. The tool prints the numeric codes so decryption never depends on invisible characters.",
   },
   {
     slug: "rail-fence-cipher",
     labNumber: "02",
     title: "Rail Fence Cipher",
-    summary: "Splitting a message into two rails in a zigzag, then reading them back in order.",
+    summary: "Splitting a message across two rails in a zigzag, then reading the rails in order.",
     aim: "Implement encryption and decryption with the two-rail Rail Fence Cipher, where characters are dealt onto two rails in a zigzag and read back rail by rail.",
     introduction:
       "The Rail Fence Cipher is a transposition cipher, so it keeps every character and changes only where that character sits. The plaintext is written in a zigzag across two rails: the first character goes on rail 1, the second on rail 2, the third back on rail 1. Reading rail 1 and then rail 2 gives the ciphertext.",
@@ -80,6 +80,6 @@ export const experiments: Experiment[] = [
     ],
     demo: "railFence",
     conclusion:
-      "Encryption by rearrangement is easier to see than to describe, and the two-row zigzag makes that clear in a way the code alone does not. The cipher only permutes characters, so letter frequencies stay exactly as they were in the plaintext, and a frequency count or a short run through a few rail counts usually recovers the message. Two rails also give a fixed split, so anyone who guesses the rail count can undo the cipher by hand.",
+      "Encryption by rearrangement is easier to see than to describe, and the two-row zigzag makes that clear in a way the code alone does not. The cipher only permutes characters, so letter frequencies stay exactly as they were in the plaintext, and a frequency count or a try at a few rail counts usually recovers the message. Two rails also give a fixed split, so anyone who guesses the rail count can undo the cipher by hand.",
   },
 ];

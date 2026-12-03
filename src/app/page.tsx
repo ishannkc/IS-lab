@@ -38,12 +38,11 @@ export default function Home() {
           <div className="mt-4 flex flex-col gap-3 text-[17px] leading-[1.6] text-text-secondary">
             <p>
               I built this for {site.course} at {site.university}. A cipher is easier to
-              understand once you can run it, so each report comes with a working tool that uses
-              the same functions as the written sample.
+              understand once you can run it, so every report here includes the working tool.
             </p>
             <p>
               Every report follows the same eight sections, from the aim through the algorithm to a
-              sample run with its full table of steps. Two labs are here so far.
+              sample run you can try yourself. Two labs are here so far.
             </p>
           </div>
         </div>
