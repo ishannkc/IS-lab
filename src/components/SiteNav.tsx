@@ -34,7 +34,7 @@ export function SiteNav() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="flex h-11 items-center rounded-full px-3 text-[14px] text-text-secondary transition-colors hover:text-text"
+                className="flex h-11 items-center rounded-input px-3 text-[14px] text-text-secondary transition-colors hover:text-text"
               >
                 {link.label}
               </Link>

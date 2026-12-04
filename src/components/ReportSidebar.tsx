@@ -45,7 +45,7 @@ export function ReportSidebar({ sections }: ReportSidebarProps) {
               <a
                 href={`#${section.id}`}
                 aria-current={active === section.id ? "location" : undefined}
-                className={`flex h-11 items-center rounded-full border px-4 text-[13px] ${
+                className={`flex h-11 items-center rounded-pill border px-4 text-[13px] ${
                   active === section.id
                     ? "border-transparent bg-surface text-text"
                     : "border-hairline text-text-secondary"

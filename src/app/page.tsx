@@ -2,7 +2,6 @@ import { ExperimentCard } from "@/components/ExperimentCard";
 import { Hero } from "@/components/Hero";
 import { Reveal } from "@/components/Reveal";
 import { experiments } from "@/data/experiments";
-import { site } from "@/data/site";
 
 export default function Home() {
   return (
@@ -14,7 +13,7 @@ export default function Home() {
           <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] font-bold tracking-[-0.03em] text-text">
             My Experiments
           </h2>
-          <span className="rounded-full border border-hairline bg-surface px-3 py-1 text-[13px] text-text-secondary">
+          <span className="rounded-pill border border-hairline bg-surface px-3 py-1 text-[13px] text-text-secondary">
             {`${experiments.length} ${experiments.length === 1 ? "Experiment" : "Experiments"}`}
           </span>
         </div>
@@ -29,22 +28,14 @@ export default function Home() {
 
       <section id="about" className="mx-auto max-w-[1080px] scroll-mt-20 px-4 pt-24 sm:px-6">
         <div className="max-w-[620px]">
-          <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-accent-text">
+          <h2 className="text-[12px] font-medium uppercase tracking-[0.08em] text-accent-text">
             About
-          </p>
-          <h2 className="mt-3 text-[clamp(1.75rem,3vw,2.5rem)] font-bold tracking-[-0.03em] text-text">
-            Why this site exists
           </h2>
-          <div className="mt-4 flex flex-col gap-3 text-[17px] leading-[1.6] text-text-secondary">
-            <p>
-              I built this for {site.course} at {site.university}. A cipher is easier to
-              understand once you can run it, so every report here includes the working tool.
-            </p>
-            <p>
-              Every report follows the same eight sections, from the aim through the algorithm to a
-              sample run you can try yourself. {experiments.length} labs are here so far.
-            </p>
-          </div>
+          <p className="mt-4 text-[17px] leading-[1.6] text-text-secondary">
+            This website serves as a structured repository of my Information Security laboratory
+            experiments, compiling practical reports, source code, and demonstrations to support
+            learning and future reference.
+          </p>
         </div>
       </section>
     </main>

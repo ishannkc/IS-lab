@@ -50,7 +50,7 @@ const buildSections = (experiment: Experiment) => [
         {experiment.tools.map((tool) => (
           <li
             key={tool}
-            className="rounded-full border border-hairline bg-surface-muted px-3 py-1.5 text-[14px] text-text-secondary"
+            className="rounded-pill border border-hairline bg-surface-muted px-3 py-1.5 text-[14px] text-text-secondary"
           >
             {tool}
           </li>
@@ -152,7 +152,7 @@ export default async function ExperimentPage({ params }: ExperimentPageProps) {
       <div className="mx-auto mt-10 max-w-[1080px] px-4 sm:px-6">
         <Link
           href="/#experiments"
-          className="inline-flex h-12 items-center gap-2 rounded-full border border-hairline bg-surface px-6 text-[15px] font-medium text-text transition duration-200 hover:-translate-y-px hover:shadow-lift"
+          className="inline-flex h-12 items-center gap-2 rounded-input border border-hairline bg-surface px-6 text-[15px] font-medium text-text transition duration-200 hover:-translate-y-px hover:shadow-lift"
         >
           <span aria-hidden="true">←</span> Back to All Experiments
         </Link>

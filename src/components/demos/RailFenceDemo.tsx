@@ -32,8 +32,8 @@ export function RailFenceDemo() {
 
   return (
     <div className="rounded-card border border-hairline bg-surface-muted p-5 sm:p-6">
-      <p className="inline-flex items-center gap-2 rounded-full border border-hairline bg-surface px-3 py-1 text-[12px] font-medium uppercase tracking-[0.08em] text-accent-text">
-        <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
+      <p className="inline-flex items-center gap-2 rounded-pill border border-hairline bg-surface px-3 py-1 text-[12px] font-medium uppercase tracking-[0.08em] text-accent-text">
+        <span aria-hidden="true" className="size-1.5 rounded-full bg-gold" />
         Live tool
       </p>
 
@@ -60,14 +60,14 @@ export function RailFenceDemo() {
             <button
               type="button"
               onClick={() => run("encrypt")}
-              className="inline-flex h-11 items-center rounded-full bg-accent px-5 text-[15px] font-medium text-on-accent transition duration-200 hover:shadow-lift"
+              className="inline-flex h-11 items-center rounded-input bg-accent px-5 text-[15px] font-medium text-on-accent transition duration-200 hover:bg-accent-hover hover:shadow-lift"
             >
               Encrypt
             </button>
             <button
               type="button"
               onClick={() => run("decrypt")}
-              className="inline-flex h-11 items-center rounded-full border border-hairline bg-surface px-5 text-[15px] font-medium text-text transition duration-200 hover:shadow-card"
+              className="inline-flex h-11 items-center rounded-input border border-hairline bg-surface px-5 text-[15px] font-medium text-text transition duration-200 hover:shadow-card"
             >
               Decrypt
             </button>
@@ -75,7 +75,7 @@ export function RailFenceDemo() {
           <button
             type="button"
             onClick={clear}
-            className="inline-flex h-11 items-center rounded-full px-3 text-[14px] text-accent-text transition-colors hover:bg-surface"
+            className="inline-flex h-11 items-center rounded-input px-3 text-[14px] text-accent-text transition-colors hover:bg-surface"
           >
             Clear Results
           </button>
